@@ -26,6 +26,14 @@ import trainSvg from '../../resources/images/icon/train.svg';
 import tramSvg from '../../resources/images/icon/tram.svg';
 import truckSvg from '../../resources/images/icon/truck.svg';
 import vanSvg from '../../resources/images/icon/van.svg';
+import carSuccessSvg from '../../resources/images/icon/variants/car-success.svg';
+import carErrorSvg from '../../resources/images/icon/variants/car-error.svg';
+import carNeutralSvg from '../../resources/images/icon/variants/car-neutral.svg';
+import carInfoSvg from '../../resources/images/icon/variants/car-info.svg';
+
+
+
+
 
 export const mapIcons = {
   animal: animalSvg,
@@ -68,9 +76,22 @@ export const mapImages = {};
 
 const theme = createTheme({
   palette: {
-    neutral: { main: grey[500] },
+    neutral: { main: grey[500] },   // серый — статус неизвестен
+    success: { main: '#4CAF50' },   // зелёный — онлайн
+    error: { main: '#F44336' },     // красный — офлайн
+    
+
+
   },
 });
+
+
+const carVariants = {
+  success: carSuccessSvg,
+  error: carErrorSvg,
+  neutral: carNeutralSvg,
+  info: carInfoSvg,
+};
 
 export default async () => {
   const background = await loadImage(backgroundSvg);
@@ -80,15 +101,23 @@ export default async () => {
     Object.keys(mapIcons).map(async (category) => {
       const results = [];
       ['info', 'success', 'error', 'neutral'].forEach((color) => {
-        results.push(
-          loadImage(mapIcons[category]).then((icon) => {
-            mapImages[`${category}-${color}`] = prepareIcon(
-              background,
-              icon,
-              theme.palette[color].main,
-            );
-          }),
-        );
+        if (category === 'car') {
+          results.push(
+            loadImage(carVariants[color]).then((icon) => {
+            mapImages[`car-${color}`] = prepareIcon(background, icon, null, false, 0.9);
+            }),
+          );
+        } else {
+          results.push(
+            loadImage(mapIcons[category]).then((icon) => {
+              mapImages[`${category}-${color}`] = prepareIcon(
+                background,
+                icon,
+                theme.palette[color].main,
+              );
+            }),
+          );
+        }
       });
       await Promise.all(results);
     }),
