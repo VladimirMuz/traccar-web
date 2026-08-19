@@ -9,6 +9,7 @@ import MapSwitcher from '../control/MapSwitcher';
 import { useAttributePreference, usePreference } from '../../common/util/preferences';
 import usePersistedState from '../../common/util/usePersistedState';
 import { mapImages } from './preloadImages';
+import { ICON_RESOLUTION_MULTIPLIER } from './mapUtil';
 import useMapStyles from './useMapStyles';
 import { useAsyncTask } from '../../reactHelper';
 
@@ -48,8 +49,9 @@ const initMap = async () => {
   if (!map.hasImage('background')) {
     Object.entries(mapImages).forEach(([key, value]) => {
       map.addImage(key, value, {
-        pixelRatio: window.devicePixelRatio,
+        pixelRatio: window.devicePixelRatio * ICON_RESOLUTION_MULTIPLIER,
       });
+
     });
   }
 };

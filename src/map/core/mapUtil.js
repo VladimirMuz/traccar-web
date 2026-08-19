@@ -3,6 +3,10 @@ import turfCircle from '@turf/circle';
 import gcoord from 'gcoord';
 import { map } from './MapView';
 
+export const ICON_RESOLUTION_MULTIPLIER = 3;
+
+
+
 const coordinateSystem = (id) => {
   switch (id) {
     case 'gcj02':
@@ -56,8 +60,8 @@ const canvasTintImage = (image, color) => {
 
 export const prepareIcon = (background, icon, color, drawBackground = true, iconRatio = 0.5) => {
   const canvas = document.createElement('canvas');
-  canvas.width = background.width * devicePixelRatio;
-  canvas.height = background.height * devicePixelRatio;
+  canvas.width = background.width * devicePixelRatio * ICON_RESOLUTION_MULTIPLIER;
+  canvas.height = background.height * devicePixelRatio * ICON_RESOLUTION_MULTIPLIER;
   canvas.style.width = `${background.width}px`;
   canvas.style.height = `${background.height}px`;
 
@@ -67,24 +71,22 @@ export const prepareIcon = (background, icon, color, drawBackground = true, icon
   }
 
   if (icon) {
-    const imageWidth = canvas.width * iconRatio;
-    const imageHeight = canvas.height * iconRatio;
+    const maxWidth = canvas.width * iconRatio;
+    const maxHeight = canvas.height * iconRatio;
+
+    const nativeWidth = icon.width || maxWidth;
+    const nativeHeight = icon.height || maxHeight;
+    const scale = Math.min(maxWidth / nativeWidth, maxHeight / nativeHeight);
+    const imageWidth = nativeWidth * scale;
+    const imageHeight = nativeHeight * scale;
+
+    const drawX = (canvas.width - imageWidth) / 2;
+    const drawY = (canvas.height - imageHeight) / 2;
+
     if (color) {
-      context.drawImage(
-        canvasTintImage(icon, color),
-        (canvas.width - imageWidth) / 2,
-        (canvas.height - imageHeight) / 2,
-        imageWidth,
-        imageHeight,
-      );
+      context.drawImage(canvasTintImage(icon, color), drawX, drawY, imageWidth, imageHeight);
     } else {
-      context.drawImage(
-        icon,
-        (canvas.width - imageWidth) / 2,
-        (canvas.height - imageHeight) / 2,
-        imageWidth,
-        imageHeight,
-      );
+      context.drawImage(icon, drawX, drawY, imageWidth, imageHeight);
     }
   }
 

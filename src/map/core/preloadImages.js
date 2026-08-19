@@ -30,8 +30,14 @@ import carSuccessSvg from '../../resources/images/icon/variants/car-success.svg'
 import carErrorSvg from '../../resources/images/icon/variants/car-error.svg';
 import carNeutralSvg from '../../resources/images/icon/variants/car-neutral.svg';
 import carInfoSvg from '../../resources/images/icon/variants/car-info.svg';
-
-
+import vanSuccessSvg from '../../resources/images/icon/variants/van-success.svg';
+import vanErrorSvg from '../../resources/images/icon/variants/van-error.svg';
+import vanNeutralSvg from '../../resources/images/icon/variants/van-neutral.svg';
+import vanInfoSvg from '../../resources/images/icon/variants/van-info.svg';
+import camperSuccessSvg from '../../resources/images/icon/variants/camper-success.svg';
+import camperErrorSvg from '../../resources/images/icon/variants/camper-error.svg';
+import camperNeutralSvg from '../../resources/images/icon/variants/camper-neutral.svg';
+import camperInfoSvg from '../../resources/images/icon/variants/camper-info.svg';
 
 
 
@@ -93,6 +99,25 @@ const carVariants = {
   info: carInfoSvg,
 };
 
+const vanVariants = {
+  success: vanSuccessSvg,
+  error: vanErrorSvg,
+  neutral: vanNeutralSvg,
+  info: vanInfoSvg,
+};
+
+const camperVariants = {
+  success: camperSuccessSvg,
+  error: camperErrorSvg,
+  neutral: camperNeutralSvg,
+  info: camperInfoSvg,
+};
+
+
+
+
+
+
 export default async () => {
   const background = await loadImage(backgroundSvg);
   mapImages.background = await prepareIcon(background);
@@ -107,6 +132,19 @@ export default async () => {
             mapImages[`car-${color}`] = prepareIcon(background, icon, null, false, 0.9);
             }),
           );
+        } else if (category === 'van') {
+          results.push(
+            loadImage(vanVariants[color]).then((icon) => {
+            mapImages[`van-${color}`] = prepareIcon(background, icon, null, false, 0.9);
+            }),
+          );
+        } else if (category === 'camper') {
+          results.push(
+            loadImage(camperVariants[color]).then((icon) => {
+            mapImages[`camper-${color}`] = prepareIcon(background, icon, null, false, 0.9);
+            }),
+          );  
+
         } else {
           results.push(
             loadImage(mapIcons[category]).then((icon) => {
