@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 260">
   <defs>
     <linearGradient id="pinGrad_success" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#66BB6A"/>
-      <stop offset="55%" stop-color="#1B5E20"/>
-      <stop offset="100%" stop-color="#1B5E20"/>
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="55%" stop-color="#43A047"/>
+      <stop offset="100%" stop-color="#43A047"/>
     </linearGradient>
     <radialGradient id="circleGrad_success" cx="35%" cy="30%" r="75%">
       <stop offset="0%" stop-color="#ffffff"/>
@@ -15,10 +15,8 @@
     </linearGradient>
   </defs>
 
-  <!-- ground shadow -->
   <ellipse cx="100" cy="248" rx="34" ry="9" fill="#000000" opacity="0.18"/>
 
-  <!-- pin body (teardrop) -->
   <path d="M100 6
            C 149 6, 184 43, 184 92
            C 184 148, 132 196, 100 240
@@ -26,15 +24,12 @@
            C 16 43, 51 6, 100 6 Z"
         fill="url(#pinGrad_success)"/>
 
-  <!-- subtle top highlight -->
   <path d="M100 6 C 149 6, 184 43, 184 92 C 184 105, 180 118, 173 130
            C 178 108, 172 66, 140 38 C 122 22, 104 16, 100 16 Z"
         fill="#ffffff" opacity="0.18"/>
 
-  <!-- inner white circle -->
-  <circle cx="100" cy="94" r="62" fill="url(#circleGrad_success)" stroke="#1B5E20" stroke-width="4"/>
+  <circle cx="100" cy="94" r="62" fill="url(#circleGrad_success)" stroke="#43A047" stroke-width="4"/>
 
-  <!-- person icon -->
   <circle cx="100" cy="66" r="20" fill="url(#personGrad_success)"/>
   <path d="M100 90
            C 124 90, 142 106, 142 130
