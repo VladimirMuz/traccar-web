@@ -38,6 +38,14 @@ import camperSuccessSvg from '../../resources/images/icon/variants/camper-succes
 import camperErrorSvg from '../../resources/images/icon/variants/camper-error.svg';
 import camperNeutralSvg from '../../resources/images/icon/variants/camper-neutral.svg';
 import camperInfoSvg from '../../resources/images/icon/variants/camper-info.svg';
+import personSuccessSvg from '../../resources/images/icon/variants/person-success.svg';
+import personErrorSvg from '../../resources/images/icon/variants/person-error.svg';
+import personNeutralSvg from '../../resources/images/icon/variants/person-neutral.svg';
+import personInfoSvg from '../../resources/images/icon/variants/person-info.svg';
+
+
+
+
 
 
 
@@ -113,7 +121,12 @@ const camperVariants = {
   info: camperInfoSvg,
 };
 
-
+const personVariants = {
+  success: personSuccessSvg,
+  error: personErrorSvg,
+  neutral: personNeutralSvg,
+  info: personInfoSvg,
+};
 
 
 
@@ -143,8 +156,13 @@ export default async () => {
             loadImage(camperVariants[color]).then((icon) => {
             mapImages[`camper-${color}`] = prepareIcon(background, icon, null, false, 0.9);
             }),
-          );  
-
+          );
+        } else if (category === 'person') {
+          results.push(
+            loadImage(personVariants[color]).then((icon) => {
+            mapImages[`person-${color}`] = prepareIcon(background, icon, null, false, 0.9);
+             }),
+          );
         } else {
           results.push(
             loadImage(mapIcons[category]).then((icon) => {

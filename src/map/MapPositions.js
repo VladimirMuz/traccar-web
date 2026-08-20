@@ -133,7 +133,12 @@ const MapPositions = ({
         layout: {
           'icon-image': '{category}-{color}',
           'icon-size': iconScale,
-          'icon-rotate': ['get', 'rotation'],
+          'icon-rotate': [
+             'case',
+              ['in', ['get', 'category'], ['literal', ['car', 'van', 'camper']]],
+              ['get', 'rotation'],
+              0,
+            ],
           'icon-rotation-alignment': 'map',
           'icon-allow-overlap': true,
           'text-field': `{${titleField || 'name'}}`,
