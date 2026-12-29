@@ -1,9 +1,10 @@
+import { useTranslation, useTranslationKeys } from '../common/components/LocalizationProvider';
 import { useId, useCallback, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import { useMediaQuery } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { map } from './core/MapView';
-import { formatTime, getStatusColor } from '../common/util/formatter';
+import { formatTime, getStatusColor, formatSpeed } from '../common/util/formatter';
 import { mapIconKey } from './core/preloadImages';
 import { useAttributePreference } from '../common/util/preferences';
 import { useCatchCallback } from '../reactHelper';
@@ -16,12 +17,15 @@ const MapPositions = ({
   showStatus,
   selectedPosition,
   titleField,
+  showDetails = false,
   disabled,
 }) => {
   const id = useId();
   const clusters = `${id}-clusters`;
   const selected = `${id}-selected`;
 
+  const t = useTranslation();
+  const speedUnit = useAttributePreference('speedUnit');
   const theme = useTheme();
   const desktop = useMediaQuery(theme.breakpoints.up('md'));
   const iconScale = useAttributePreference('iconScale', desktop ? 1.125 : 1.5);
@@ -50,7 +54,50 @@ const MapPositions = ({
           showDirection = selectedPositionId === position.id && position.course > 0;
           break;
       }
+      const label = [device.name];
+
+      if (showDetails) {
+        const details = [];
+        const speed = position.speed;
+        const battery = position.attributes?.batteryLevel;
+
+        if (typeof speed === 'number' && Number.isFinite(speed)) {
+          details.push(
+            formatSpeed(speed, speedUnit, t)
+              .replace(/^\d+(?:\.\d+)?/, (v) => String(Math.round(Number(v)))),
+          );
+        }
+
+        if (battery != null && Number.isFinite(Number(battery))) {
+          details.push(`${Math.round(Number(battery))}%`);
+        }
+
+        if (details.length) {
+          label.push(details.join(' · '));
+        }
+
+        const lastUpdate = device.lastUpdate || position.serverTime;
+        if (lastUpdate) {
+          const date = new Date(lastUpdate);
+          const today = new Date();
+          const time = date.toLocaleTimeString(undefined, {
+            hour: '2-digit',
+            minute: '2-digit',
+          });
+          const dateOptions = {
+            day: '2-digit',
+            month: '2-digit',
+            ...(date.getFullYear() !== today.getFullYear() ? { year: '2-digit' } : {}),
+          };
+          const prefix = date.toDateString() === today.toDateString()
+            ? ''
+            : `${date.toLocaleDateString(undefined, dateOptions)} `;
+          label.push(`Связь: ${prefix}${time}`);
+        }
+      }
+
       return {
+        mapLabel: label.join('\n'),
         id: position.id,
         deviceId: position.deviceId,
         name: device.name,
@@ -61,7 +108,7 @@ const MapPositions = ({
         direction: showDirection,
       };
     },
-    [directionType, showStatus],
+    [directionType, showStatus, showDetails, speedUnit, t],
   );
 
   const onMouseEnter = () => (map.getCanvas().style.cursor = 'pointer');
@@ -141,7 +188,7 @@ const MapPositions = ({
             ],
           'icon-rotation-alignment': 'map',
           'icon-allow-overlap': true,
-          'text-field': `{${titleField || 'name'}}`,
+          'text-field': showDetails ? '{mapLabel}' : `{${titleField || 'name'}}`,
           'text-allow-overlap': true,
           'text-anchor': 'bottom',
           'text-offset': [0, -2 * iconScale],
@@ -227,6 +274,7 @@ const MapPositions = ({
     id,
     selected,
     titleField,
+    showDetails,
   ]);
 
   useEffect(() => {
